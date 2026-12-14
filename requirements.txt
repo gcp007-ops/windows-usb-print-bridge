@@ -1,0 +1,4 @@
+pillow==13.0.0
+pymupdf==2.2
+pywin32==312
+dnslib==0.9.26
