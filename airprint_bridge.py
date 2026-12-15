@@ -1,5 +1,5 @@
 # Windows-AirPrint-Bridge by Salman Asmat (2026), GPL-3.0.
-# Modified 2026-12-14 for Windows USB Print Bridge: IPP, limits, queue selection and discovery.
+# Modified 2026-12-15 for Windows USB Print Bridge: IPP, limits, queue selection and discovery.
 """Motor IPP e GDI adaptado de Windows-AirPrint-Bridge. Entrada em lan.py."""
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ except ImportError:
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-VERSION: str = "0.1.0"
+VERSION: str = "0.1.1"
 STARTED = time.monotonic()
 IPP_PORT: int = 631
 IPP_SERVICE_TYPE: str = "_ipp._tcp.local."
@@ -1651,7 +1651,7 @@ class IPPRequestHandler(BaseHTTPRequestHandler):
             '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Windows USB Print Bridge</title><body style="font:1rem system-ui;max-width:46rem;margin:8vh auto;padding:1rem">'
             "<h1>Windows USB Print Bridge</h1>"
-            '<p><a href="https://github.com/gcp007-ops/windows-usb-print-bridge/tree/v0.1.0">Source code / Código-fonte (GPLv3)</a></p>'
+            '<p><a href="https://github.com/gcp007-ops/windows-usb-print-bridge/tree/v0.1.1">Source code / Código-fonte (GPLv3)</a></p>'
             '<p><a href="https://pypi.org/project/PyMuPDF/2.2/#files">PyMuPDF source (AGPLv3)</a></p>'
             f"<p>Printer: <strong>{safe_name}</strong></p>"
             "<p>IPP endpoint: <code>POST /ipp/print</code></p>"

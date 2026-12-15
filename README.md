@@ -1,6 +1,6 @@
-﻿# Windows USB Print Bridge
+# Windows USB Print Bridge
 
-[English](README.en.md) · [Baixar a versão 0.1.0](https://github.com/gcp007-ops/windows-usb-print-bridge/releases/tag/v0.1.0) · [Licenças](NOTICE.md)
+[English](README.en.md) · [Baixar a versão 0.1.1](https://github.com/gcp007-ops/windows-usb-print-bridge/releases/tag/v0.1.1) · [Licenças](NOTICE.md)
 
 Compartilhe uma impressora USB pelo computador Windows para imprimir pelo Mac, iPhone, iPad ou Android na mesma rede. O computador recebe o documento por IPP, converte as páginas e as envia ao driver instalado. A impressora pode ficar com o Wi-Fi desligado.
 
@@ -11,7 +11,7 @@ Compartilhe uma impressora USB pelo computador Windows para imprimir pelo Mac, i
 1. Use Windows 11 x64 e instale o [Python 3.14 x64](https://www.python.org/downloads/windows/) com o comando `py`. Imprima uma página pelo Windows para conferir o driver.
 2. Conecte o PC a uma única rede física privada de confiança. Baixe o ZIP da versão e extraia a pasta inteira em um local onde possa gravar arquivos.
 3. Abra **Start.cmd** como usuário comum. Na primeira execução, ele baixa as dependências do PyPI em uma pasta isolada, executa um teste sem papel e lista as filas locais.
-4. Escolha o número da impressora, confira a sub-rede e confirme com **s**. Deixe a janela aberta e o PC acordado. Para parar, use **Ctrl+C**.
+4. Escolha a impressora e confirme a publicação com **s**. Na pergunta **Sem janela?**, use **s** para executar em segundo plano ou **Enter** para manter o terminal. Deixe o PC acordado. Abra **Control.cmd** na mesma sessão para consultar o estado. Digite **STOP** para parar após a requisição atual. Com o terminal aberto, também pode usar **Ctrl+C** quando a fila estiver vazia.
 5. No Mac, adicione a fila em Impressoras e Scanners. No iPhone ou iPad, use Compartilhar → Imprimir. No Android, use o serviço de impressão padrão ou ative o [Mopria Print Service](https://mopria.org/print-from-android). Comece com uma página.
 
 ## Rede e privacidade

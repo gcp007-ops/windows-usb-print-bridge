@@ -11,6 +11,7 @@ from http.client import HTTPConnection
 from http.server import HTTPServer
 from unittest.mock import patch
 
+import bridge_control as control
 import airprint_bridge as ipp
 import pymupdf
 import win32ui
@@ -26,7 +27,8 @@ def network():
         Where-Object AddressState -eq Preferred | Select-Object IPAddress,PrefixLength
     } | ConvertTo-Json -Compress
     """
-    data = subprocess.check_output(['powershell.exe','-NoProfile','-NonInteractive','-Command',script],timeout=25)
+    data = subprocess.check_output(['powershell.exe','-NoProfile','-NonInteractive','-Command',script],timeout=25,
+                                   creationflags=subprocess.CREATE_NO_WINDOW)
     item = json.loads(data.strip() or b'null')
     if not isinstance(item,dict):
         raise RuntimeError('Necessária uma única rede física privada com IPv4.')
@@ -128,7 +130,15 @@ def main():
     parser.add_argument("--list", action="store_true", help="List local USB queues")
     parser.add_argument("--printer", help="Exact Windows queue name")
     parser.add_argument("--choose", action="store_true", help="Select the printer interactively")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--background",action="store_true",help="Start without a persistent console")
+    mode.add_argument("--offer-background",action="store_true",help="Ask whether to run in background")
+    mode.add_argument("--status",action="store_true",help="Report local session status")
+    mode.add_argument("--stop",action="store_true",help="Request a graceful local stop")
     args = parser.parse_args()
+    if args.status or args.stop:
+        print(control.state(stop=args.stop))
+        return
     if args.teste:
         return test()
     queues = usb_queues()
@@ -154,6 +164,9 @@ def main():
         print(f"{name} | LAN {addr.network} | Sem senha / No password | IPP sem criptografia / Unencrypted IPP")
         if input("Publicar? / Share? [s/y] ").strip().lower() not in ("s","y"):
             return
+    if args.background or (args.offer_background and
+            input("Sem janela? / Run in background? [s/y, Enter = console] ").strip().lower() in ("s","y")):
+        return control.launch(name)
     def check_target():
         if network()!=addr or select_queue(usb_queues(),name)!=chosen:
             raise RuntimeError("Rede ou fila alterada / Network or queue changed")
@@ -161,19 +174,25 @@ def main():
     with server(addr,name,631) as srv:
         srv.check_target = check_target
         ad = ipp.MDNSAdvertiser(name,addr,631)
+        handle = None
         try:
             ad.register()
+            handle = control.register()
             print(f'{name} disponível sem senha em {addr.network}\nipp://{addr.ip}:631/ipp/print\nCtrl+C para encerrar.')
-            srv.timeout=3
+            srv.timeout=1
             import time
             expiry=time.monotonic()+10
-            while True:
+            while not control.stopping(handle):
                 if time.monotonic()>expiry:
                     check_target()
                     expiry=time.monotonic()+10
                 srv.handle_request()
         finally:
-            ad.unregister()
+            try:
+                ad.unregister()
+            finally:
+                if handle is not None:
+                    handle.Close()
 
 if __name__=='__main__':
     try:
@@ -181,7 +200,8 @@ if __name__=='__main__':
     except KeyboardInterrupt:
         pass
     except Exception as exc:
+        ipp.logger.exception('Bridge stopped')
         print('Falha:',exc)
-        if len(sys.argv)==1 and sys.stdin.isatty():
+        if len(sys.argv)==1 and sys.stdin and sys.stdin.isatty():
             input('Enter para fechar.')
         sys.exit(1)

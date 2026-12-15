@@ -1,4 +1,4 @@
-﻿# Operação / Operation
+# Operação / Operation
 
 Na pasta extraída, use o PowerShell. O Start.cmd automatiza a preparação inicial e a escolha da fila. Os comandos abaixo permitem fazer as mesmas etapas separadamente.
 
@@ -22,8 +22,30 @@ The IPP self-test uses loopback and a mock queue. Replace NAME with the exact qu
 .\.venv\Scripts\python.exe lan.py --printer "NAME"
 ```
 
+## Segundo plano / Background
+
+```powershell
+.\.venv\Scripts\python.exe lan.py --printer "NAME" --background
+.\.venv\Scripts\python.exe lan.py --status
+.\.venv\Scripts\python.exe lan.py --stop
+```
+
+O modo silencioso é opcional. O iniciador fecha após a confirmação de que a ponte iniciou. Abra Control.cmd na mesma sessão do Windows para ver o estado da ponte e, se quiser, digite STOP. O encerramento aguarda a requisição atual. A fila USB do Windows continua processando trabalhos já recebidos. Não há controle remoto por HTTP. O estado local não garante que a impressora esteja ligada. Confira os registros em %LOCALAPPDATA%\WindowsUsbPrintBridge.
+
+Background mode is optional. The launcher exits after the bridge signals readiness. Open Control.cmd in the same Windows session to check status or type STOP to stop after the current request. Windows continues processing jobs already submitted. There is no HTTP management endpoint. Local status does not confirm physical printer readiness. Check logs in %LOCALAPPDATA%\WindowsUsbPrintBridge.
+
 ## Início opcional / Optional logon task
 
-No Agendador de Tarefas, use a conta comum, somente quando conectada, e o gatilho de entrada do usuário com atraso de 20 segundos. Em Programa, escolha o caminho completo de `.venv\Scripts\python.exe`. Em Argumentos, use `lan.py --printer "NOME"`. Em Iniciar em, indique a pasta extraída. Não execute duas instâncias. Se mudar de rede, confira o perfil antes de reiniciar. Para desinstalar, pare a ponte, remova a tarefa e as regras criadas para ela e exclua a pasta extraída.
+No Agendador de Tarefas, use a conta comum, somente quando conectada, com atraso de 20 segundos após o login. Para iniciar sem janela, preencha os campos abaixo. Substitua NAME pelo nome exato da fila e use caminhos completos. O iniciador aguarda a ponte e usa o mesmo python.exe da impressão em primeiro plano. Pare a versão anterior antes de atualizar. Para desinstalar, pare a ponte, remova a tarefa e as regras criadas para ela e exclua a pasta extraída.
 
-In Task Scheduler select the regular user, run only when logged on, and add a logon trigger with a 20-second delay. Set Program to the full path of `.venv\Scripts\python.exe`, Arguments to `lan.py --printer "NAME"`, and Start in to the extracted directory. Run only one instance. Check the profile before restarting on a different network. To uninstall, stop the bridge, remove its task and any rules you added for it, then remove the extracted folder.
+In Task Scheduler, use the regular user only when logged on with a 20-second delay. For silent startup set the following fields, replacing NAME with the exact queue name and using absolute paths. The launcher waits for the bridge and uses the same python.exe as console mode. Stop the previous version before updating. To uninstall, stop the bridge, remove the task and firewall rules you added, then remove the extracted folder.
+
+| Campo / Field | Valor / Value |
+| --- | --- |
+| Programa / Program | `.venv\Scripts\pythonw.exe` |
+| Argumentos / Arguments | `quiet.pyw --printer "NAME"` |
+| Iniciar em / Start in | Pasta extraída / Extracted folder |
+
+Para manter o console, escolha python.exe e troque quiet.pyw por lan.py. Para um novo login automático, a tarefa deve continuar habilitada.
+
+For console mode choose python.exe and replace quiet.pyw with lan.py. Keep the task enabled to start the bridge at the next logon.

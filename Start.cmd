@@ -6,14 +6,14 @@ if not exist ".venv\Scripts\python.exe" (
  py -3.14 -m venv .venv
  if errorlevel 1 goto error
 )
-if not exist ".venv\bridge-0.1.0.ready" (
+if not exist ".venv\bridge-0.1.1.ready" (
  .venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
  if errorlevel 1 goto error
  .venv\Scripts\python.exe lan.py --test
  if errorlevel 1 goto error
- echo ready > .venv\bridge-0.1.0.ready
+ echo ready > .venv\bridge-0.1.1.ready
 )
-.venv\Scripts\python.exe lan.py --choose
+.venv\Scripts\python.exe lan.py --choose --offer-background
 if errorlevel 1 goto error
 exit /b 0
 :error
