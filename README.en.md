@@ -1,6 +1,6 @@
 # Windows USB Print Bridge
 
-[Português](README.md) · [Download v0.1.1](https://github.com/gcp007-ops/windows-usb-print-bridge/releases/tag/v0.1.1) · [Licenses](NOTICE.md)
+[Português](README.md) · [Download v0.1.2](https://github.com/gcp007-ops/windows-usb-print-bridge/releases/tag/v0.1.2) · [Licenses](NOTICE.md)
 
 Share a USB printer from a Windows PC with devices on the same trusted LAN. The bridge advertises the queue over DNS-SD, receives IPP jobs, renders pages and sends them to the installed Windows driver. The printer does not need its own Wi-Fi connection.
 
@@ -11,8 +11,14 @@ Share a USB printer from a Windows PC with devices on the same trusted LAN. The 
 1. On Windows 11 x64 install [64-bit Python 3.14](https://www.python.org/downloads/windows/) with the `py` command. Check that Windows can print locally.
 2. Use a single physical adapter on a trusted private network. Extract the release ZIP into a writable directory.
 3. Run **Start.cmd** as a regular user. On first launch it downloads dependencies from PyPI into an isolated environment and runs a paperless self-test.
-4. Select a printer and confirm sharing with **y**. At **Run in background?** press **y** to close the console after startup or **Enter** to keep it open. Keep the PC awake. Open **Control.cmd** in the same Windows session to check the bridge and type **STOP** to stop after the current request. In console mode you can also press **Ctrl+C** when idle.
+4. Select a printer and confirm sharing with **y**. At **Run in background?** press **y** to use the tray icon or **Enter** to keep the console open. Keep the PC awake.
 5. Add the printer on macOS, use Share → Print on iOS, or try the default Android print service or [Mopria Print Service](https://mopria.org/print-from-android). Start with one page.
+
+## System tray
+
+In background mode look for a blue printer near the clock. Open **^** to find hidden icons. Left-click to see the Windows printer status, port and job count. Right-click for **Start**, **Stop**, **Restart** and **Stop and exit**. Stop leaves the icon available. Stop and exit also closes the tray controller until you launch it again.
+
+Green means sharing is active, gray means stopped and amber means busy. These indicators do not confirm physical output. Stop waits for the current request. Jobs already submitted to Windows remain in the spooler. Control.cmd is still available in the same session. In console mode use Ctrl+C when idle.
 
 ## Privacy and troubleshooting
 

@@ -1,6 +1,6 @@
 # Windows USB Print Bridge
 
-[English](README.en.md) · [Baixar a versão 0.1.1](https://github.com/gcp007-ops/windows-usb-print-bridge/releases/tag/v0.1.1) · [Licenças](NOTICE.md)
+[English](README.en.md) · [Baixar a versão 0.1.2](https://github.com/gcp007-ops/windows-usb-print-bridge/releases/tag/v0.1.2) · [Licenças](NOTICE.md)
 
 Compartilhe uma impressora USB pelo computador Windows para imprimir pelo Mac, iPhone, iPad ou Android na mesma rede. O computador recebe o documento por IPP, converte as páginas e as envia ao driver instalado. A impressora pode ficar com o Wi-Fi desligado.
 
@@ -11,8 +11,18 @@ Compartilhe uma impressora USB pelo computador Windows para imprimir pelo Mac, i
 1. Use Windows 11 x64 e instale o [Python 3.14 x64](https://www.python.org/downloads/windows/) com o comando `py`. Imprima uma página pelo Windows para conferir o driver.
 2. Conecte o PC a uma única rede física privada de confiança. Baixe o ZIP da versão e extraia a pasta inteira em um local onde possa gravar arquivos.
 3. Abra **Start.cmd** como usuário comum. Na primeira execução, ele baixa as dependências do PyPI em uma pasta isolada, executa um teste sem papel e lista as filas locais.
-4. Escolha a impressora e confirme a publicação com **s**. Na pergunta **Sem janela?**, use **s** para executar em segundo plano ou **Enter** para manter o terminal. Deixe o PC acordado. Abra **Control.cmd** na mesma sessão para consultar o estado. Digite **STOP** para parar após a requisição atual. Com o terminal aberto, também pode usar **Ctrl+C** quando a fila estiver vazia.
+4. Escolha a impressora, confirme a publicação com **s** e responda **s** a **Sem janela?** para usar o ícone na bandeja. **Enter** mantém a janela do terminal. Deixe o PC acordado.
 5. No Mac, adicione a fila em Impressoras e Scanners. No iPhone ou iPad, use Compartilhar → Imprimir. No Android, use o serviço de impressão padrão ou ative o [Mopria Print Service](https://mopria.org/print-from-android). Comece com uma página.
+
+## Ícone ao lado do relógio
+
+No modo silencioso, procure a impressora azul na área de notificação do Windows. Se estiver oculta, abra a seta **^** e arraste o ícone para perto do relógio.
+
+- **Clique esquerdo** mostra o estado informado pelo Windows, a porta e o número de trabalhos na fila.
+- **Clique direito** abre o menu com **Iniciar**, **Parar**, **Reiniciar** e **Parar e sair**. Parar mantém o ícone disponível. Parar e sair fecha também o menu até a próxima execução.
+- Verde indica compartilhamento ativo, cinza indica que está parado e amarelo indica uma operação em andamento. O ícone não confirma que saiu papel.
+
+O encerramento aguarda a requisição atual. Os trabalhos já entregues ao Windows continuam na fila. O Control.cmd continua disponível na mesma sessão. No modo com terminal, use Ctrl+C quando a fila estiver vazia.
 
 ## Rede e privacidade
 

@@ -34,7 +34,7 @@ except ImportError:
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-VERSION: str = "0.1.1"
+VERSION: str = "0.1.2"
 STARTED = time.monotonic()
 IPP_PORT: int = 631
 IPP_SERVICE_TYPE: str = "_ipp._tcp.local."
@@ -1651,7 +1651,7 @@ class IPPRequestHandler(BaseHTTPRequestHandler):
             '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Windows USB Print Bridge</title><body style="font:1rem system-ui;max-width:46rem;margin:8vh auto;padding:1rem">'
             "<h1>Windows USB Print Bridge</h1>"
-            '<p><a href="https://github.com/gcp007-ops/windows-usb-print-bridge/tree/v0.1.1">Source code / Código-fonte (GPLv3)</a></p>'
+            '<p><a href="https://github.com/gcp007-ops/windows-usb-print-bridge/tree/v0.1.2">Source code / Código-fonte (GPLv3)</a></p>'
             '<p><a href="https://pypi.org/project/PyMuPDF/2.2/#files">PyMuPDF source (AGPLv3)</a></p>'
             f"<p>Printer: <strong>{safe_name}</strong></p>"
             "<p>IPP endpoint: <code>POST /ipp/print</code></p>"

@@ -20,6 +20,11 @@ def register():
     if win32api.GetLastError() == 183:
         handle.Close()
         raise RuntimeError("A ponte já está ativa / Bridge already running")
+    signal_ready()
+    return handle
+
+
+def signal_ready():
     ready = os.environ.pop("USB_BRIDGE_READY", None)
     if ready:
         signal = win32event.OpenEvent(win32con.EVENT_MODIFY_STATE, False, ready)
@@ -27,7 +32,6 @@ def register():
             win32event.SetEvent(signal)
         finally:
             signal.Close()
-    return handle
 
 
 def stopping(handle):
@@ -51,10 +55,13 @@ def state(stop=False):
         handle.Close()
 
 
-def launch(name, wait=False):
+def launch(name, wait=False, *, tray=False):
     if state() != "offline":
         raise RuntimeError("A ponte já está ativa / Bridge already running")
     python = Path(sys.executable).with_name("python.exe")
+    command = [str(python), "-u", str(ROOT / "lan.py")]
+    if tray:
+        command = [str(python.with_name("pythonw.exe")), str(ROOT / "quiet.pyw")]
     folder = Path(os.environ["LOCALAPPDATA"]) / "WindowsUsbPrintBridge"
     folder.mkdir(exist_ok=True)
     ready_name = EVENT + "." + uuid.uuid4().hex
@@ -62,7 +69,7 @@ def launch(name, wait=False):
     try:
         with (folder / "startup.log").open("ab") as errors:
             child = subprocess.Popen(
-                [str(python), "-u", str(ROOT / "lan.py"), "--printer", name],
+                command + ["--printer", name],
                 cwd=ROOT, creationflags=subprocess.CREATE_NO_WINDOW,
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=errors,
                 env=dict(os.environ, USB_BRIDGE_READY=ready_name),
@@ -74,7 +81,7 @@ def launch(name, wait=False):
             if child.poll() is not None:
                 raise RuntimeError(f"Falha ao iniciar / Startup failed. Logs: {folder}")
             if win32event.WaitForSingleObject(signal, 250) == win32event.WAIT_OBJECT_0:
-                print("Ponte ativa / Running. Control.cmd: status e encerramento / status and stop.")
+                print("Ponte ativa / Running. Ícone ao lado do relógio / System tray icon.")
                 return
     finally:
         signal.Close()

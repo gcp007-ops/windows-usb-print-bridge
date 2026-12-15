@@ -166,7 +166,7 @@ def main():
             return
     if args.background or (args.offer_background and
             input("Sem janela? / Run in background? [s/y, Enter = console] ").strip().lower() in ("s","y")):
-        return control.launch(name)
+        return control.launch(name, tray=True)
     def check_target():
         if network()!=addr or select_queue(usb_queues(),name)!=chosen:
             raise RuntimeError("Rede ou fila alterada / Network or queue changed")
@@ -191,6 +191,8 @@ def main():
             try:
                 ad.unregister()
             finally:
+                # Do not advertise an offline state until the listener is closed.
+                srv.server_close()
                 if handle is not None:
                     handle.Close()
 
